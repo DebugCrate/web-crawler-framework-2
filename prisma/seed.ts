@@ -1,19 +1,19 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
-let prisma = new PrismaClient();
+const prisma = new PrismaClient();
 
 async function seed() {
-  let email = "rachel@remix.run";
+  const email = "rachel@remix.run";
 
   // cleanup the existing database
   await prisma.user.delete({ where: { email } }).catch(() => {
     // no worries if it doesn't exist yet
   });
 
-  let hashedPassword = await bcrypt.hash("racheliscool", 10);
+  const hashedPassword = await bcrypt.hash("racheliscool", 10);
 
-  let user = await prisma.user.create({
+  const user = await prisma.user.create({
     data: {
       email,
       password: {
