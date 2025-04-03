@@ -3,7 +3,7 @@ import { useMemo } from "react";
 
 import type { User } from "~/models/user.server";
 
-let DEFAULT_REDIRECT = "/";
+const DEFAULT_REDIRECT = "/";
 
 /**
  * This should be used any time the redirect path is user-provided
@@ -36,8 +36,8 @@ export function safeRedirect(
 export function useMatchesData(
   id: string,
 ): Record<string, unknown> | undefined {
-  let matchingRoutes = useMatches();
-  let route = useMemo(
+  const matchingRoutes = useMatches();
+  const route = useMemo(
     () => matchingRoutes.find((route) => route.id === id),
     [matchingRoutes, id],
   );
@@ -54,7 +54,7 @@ function isUser(user: unknown): user is User {
 }
 
 export function useOptionalUser(): User | undefined {
-  let data = useMatchesData("root");
+  const data = useMatchesData("root");
   if (!data || !isUser(data.user)) {
     return undefined;
   }
@@ -62,7 +62,7 @@ export function useOptionalUser(): User | undefined {
 }
 
 export function useUser(): User {
-  let maybeUser = useOptionalUser();
+  const maybeUser = useOptionalUser();
   if (!maybeUser) {
     throw new Error(
       "No user found in root loader, but user is required by useUser. If user is optional, try useOptionalUser instead.",
